@@ -92,6 +92,17 @@ async function buildPlugins() {
     console.log(`plugins.js: jQuery UI ${version("jquery-ui")}, Migrate ${version("jquery-migrate")}, Form ${version("jquery-form")}`);
 }
 
+// includes/lib/pico.css: Pico CSS (green theme), which the admin builds on.
+function buildPico() {
+    const dir = join(root, "node_modules", "@picocss", "pico");
+    const css = readFileSync(join(dir, "css", "pico.green.min.css"), "utf8");
+    const license = readFileSync(join(dir, "LICENSE.md"), "utf8").trim();
+    writeFileSync(join(lib, "pico.css"),
+        `/* Pico CSS ${version("@picocss/pico")} (green), https://picocss.com\n\n${license.replaceAll("*/", "* /")}\n*/\n${css.replace(/^@charset "UTF-8";/, "").trim()}\n`);
+    console.log(`pico.css: Pico ${version("@picocss/pico")}`);
+}
+
 await buildEditor();
 buildJQuery();
 await buildPlugins();
+buildPico();
